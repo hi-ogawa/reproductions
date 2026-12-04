@@ -52,7 +52,7 @@ All tests pass in all four setups. They cover DOM, `vi.mock`, `userEvent` (click
 | Moli | parallel | 1.67s | 613MB |
 
 - Wall time is about the same, and Moli is slightly slower. Most of the time goes to Vite transforms and module requests, which the browser engine does not change.
-- Memory is where Moli wins. With parallel files, it uses about a third of Chromium's memory, During the parallel run, Chromium had 14 processes (11 of them renderers), and Moli had one.
+- Memory is where Moli wins. With parallel files, it uses about a third of Chromium's memory. During the parallel run, Chromium had 14 processes (11 of them renderers), and Moli had one.
 - RSS is summed over the browser processes with `ps`, so pages that processes share are counted more than once. Treat the ratio as rough.
 
 ## Compared with Obscura
