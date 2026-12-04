@@ -66,6 +66,22 @@ Moli implements both, which is why it gets through. So a CDP server that accepts
 
 ## Wiring
 
-Vitest's Playwright provider calls `chromium.connect()` for `connectOptions`, which speaks Playwright's own protocol, not CDP. So connecting to `moli serve` over CDP needs the monkeypatch in `vitest.config.ts`. Moli also supports `--remote-debugging-pipe`, which is how Playwright launches Chromium, so `launchOptions.executablePath` plus the wrapper works without any CDP connection. That makes the `launch` setup the simplest one for Moli. A first-class `connectOverCDP` option in the provider would still help browsers that only offer a CDP endpoint, such as Obscura or a remote `moli serve`.
+Vitest's Playwright provider calls `chromium.connect()` for `connectOptions`, which speaks Playwright's own protocol, not CDP. So the only way to use a CDP endpoint today is the monkeypatch in `vitest.config.ts`, and Vitest could support it with a first-class `connectOverCDP` option in the provider.
+
+`connectOverCDP` is a sound path for browser mode. Playwright drives Chromium over CDP in all three Moli setups: through a pipe for `launch`, from the Playwright server for `server`, and from the Vitest process for `cdp`. They all end in the same Playwright code, and the same tests pass in each.
+
+The monkeypatch has problems that a provider option would fix:
+
+- It replaces `chromium.connect` for the whole process, so every project in the run uses CDP.
+- It drops `headers` and `slowMo`, which `connectOverCDP` accepts. Hosted CDP endpoints often need `headers` for auth.
+- It only works because the config and the provider load the same `playwright` module.
+
+Some limits come with any CDP connection, so a provider option would document them rather than fix them:
+
+- `launchOptions` do not apply, because the browser is already running.
+- It works with Chromium only.
+- `browser.close()` disconnects and leaves the browser running.
+
+Moli does not need `connectOverCDP`, because it also supports `--remote-debugging-pipe`, which is how Playwright launches Chromium. So `launchOptions.executablePath` plus the wrapper is the simplest setup for Moli. The option matters for browsers that only offer a CDP endpoint, such as Obscura or a remote `moli serve`.
 
 Tested with Moli 1.1.30, Vitest 5.1.2, and Playwright 1.65.2 on macOS arm64.
