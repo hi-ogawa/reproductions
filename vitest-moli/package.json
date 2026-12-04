@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "vitest"
+    "test": "vitest",
+    "bench": "node bench.mjs"
   },
   "devDependencies": {
     "@vitest/browser-playwright": "5.1.2",

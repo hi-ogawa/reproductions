@@ -16,6 +16,7 @@ if (mode === 'cdp') {
 
 export default defineConfig({
   test: {
+    include: process.env.BENCH ? ['bench/*.test.ts'] : ['src/*.test.ts'],
     browser: {
       enabled: true,
       headless: true,
