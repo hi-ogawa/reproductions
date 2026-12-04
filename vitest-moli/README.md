@@ -84,14 +84,12 @@ Some limits come with any CDP connection, so a provider option would document th
 
 ## Possible direction
 
-This is a possible stance for discussion, not a decision.
-
 **A headless browser that can be launched should work through `launchOptions.executablePath`.** This path needs no Vitest change, and it is how Playwright launches Chromium. For a browser to work there out of the box, it needs to:
 
-- accept or ignore the Chromium flags that Playwright passes on launch. Moli rejects them today, which is why this example needs `moli-chromium.sh`.
-- speak CDP over `--remote-debugging-pipe`. Moli does.
-- exit when Playwright closes the browser. Moli 1.1.30 does, and 1.1.29 waited about 30 seconds.
-- start with what browser tests need when it is launched this way, such as Moli's `--realtime` layout.
+- Accept or ignore the Chromium flags that Playwright passes on launch. Moli rejects them, which is why this example needs `moli-chromium.sh`.
+- Speak CDP over `--remote-debugging-pipe`. Moli does.
+- Exit when Playwright closes the browser. Moli 1.1.30 does, and 1.1.29 waited about 30 seconds.
+- Start with what browser tests need when it is launched this way, such as Moli's `--realtime` layout.
 
 With those, the config would be one line:
 
@@ -99,8 +97,8 @@ With those, the config would be one line:
 playwright({ launchOptions: { executablePath: '/path/to/moli' } })
 ```
 
-**A `connectOverCDP` option in Vitest would complement this, not replace it.** It is for browsers that offer only a CDP endpoint and no way to launch them, such as hosted CDP services or Obscura. Today they need either a Playwright server in between or the monkeypatch. With the option, Vitest could connect to them directly, without running a full Playwright server.
+**Browsers that offer only a CDP endpoint need a `connectOverCDP` option in Vitest instead.** These browsers have no way to be launched, such as hosted CDP services or Obscura. Today they need either a Playwright server in between or the monkeypatch. With the option, Vitest could connect to them directly, without running a full Playwright server.
 
-**Every setup needs the same things inside the page.** The page needs a real `WebSocket`, because Vitest's page talks to the Vitest server over one. It also needs ES modules inside iframes, because each test file runs in an iframe whose entry is a module script. Neither wiring helps a browser that lacks them, which is where Obscura fails.
+**Every setup needs the same things inside the page.** The page needs a real `WebSocket`, because Vitest's page talks to the Vitest server over one. It also needs ES modules inside iframes, because each test file runs in an iframe whose entry is a module script. Obscura lacks both.
 
 Tested with Moli 1.1.30, Vitest 5.1.2, and Playwright 1.65.2 on macOS arm64.
