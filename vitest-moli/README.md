@@ -97,7 +97,7 @@ With those, the config would be one line:
 playwright({ launchOptions: { executablePath: '/path/to/moli' } })
 ```
 
-**Browsers that offer only a CDP endpoint need a `connectOverCDP` option in Vitest instead.** These browsers have no way to be launched, such as hosted CDP services or Obscura. Today they need either a Playwright server in between or the monkeypatch. With the option, Vitest could connect to them directly, without running a full Playwright server.
+**For browsers that offer only a CDP endpoint, Vitest could add a `connectOverCDP` option.** Playwright cannot launch these browsers. Examples are hosted CDP services and Obscura. Today they need either a Playwright server in between or the monkeypatch. With the option, Vitest could connect to them directly, without running a full Playwright server.
 
 **Every setup needs the same things inside the page.** The page needs a real `WebSocket`, because Vitest's page talks to the Vitest server over one. It also needs ES modules inside iframes, because each test file runs in an iframe whose entry is a module script. Obscura lacks both.
 
