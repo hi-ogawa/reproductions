@@ -1,6 +1,6 @@
 # Vitest browser mode on Moli
 
-[Moli](https://github.com/lexmount/moli) is a headless browser written in Rust. It is its own engine, not Chromium. It uses V8 for JavaScript, Servo's Stylo for CSS, and Taffy and Parley for layout. It speaks CDP, so Vitest's Playwright provider can drive it as `chromium`. This example runs the same tests in four setups. See https://github.com/vitest-dev/vitest/discussions/12185 for context.
+[Moli](https://github.com/lexmount/moli) is a headless browser written in Rust. It is its own engine, not Chromium, but it speaks CDP, so Vitest's Playwright provider can drive it as `chromium`. This example runs the same tests in four setups. See https://github.com/vitest-dev/vitest/discussions/12185 for context.
 
 ## How to run
 
@@ -51,9 +51,9 @@ All tests pass in all four setups. They cover DOM, `vi.mock`, `userEvent` (click
 | Chromium | parallel | 1.52s | 1757MB |
 | Moli | parallel | 1.67s | 613MB |
 
-- Wall time is about the same, and Moli is slightly slower. Most of the time goes to Vite transforms and module requests, which the browser engine does not change.
-- Memory is where Moli wins. With parallel files, it uses about a third of Chromium's memory. During the parallel run, Chromium had 14 processes (11 of them renderers), and Moli had one.
-- RSS is summed over the browser processes with `ps`, so pages that processes share are counted more than once. Treat the ratio as rough.
+- Moli is slightly slower, both serial and parallel.
+- Moli uses less memory. With parallel files, it uses about a third of Chromium's memory. During the parallel run, Chromium had 14 processes (11 of them renderers), and Moli had one.
+- RSS is summed over the browser processes with `ps`, so memory shared between processes is counted more than once. Treat the ratio as rough.
 
 ## Compared with Obscura
 
@@ -66,20 +66,20 @@ Moli implements both, which is why it gets through. So a CDP server that accepts
 
 ## Wiring
 
-Vitest's Playwright provider calls `chromium.connect()` for `connectOptions`, which speaks Playwright's own protocol, not CDP. So the only way to use a CDP endpoint today is the monkeypatch in `vitest.config.ts`, and Vitest could support it with a first-class `connectOverCDP` option in the provider.
+Vitest's Playwright provider calls `chromium.connect()` for `connectOptions`, which speaks Playwright's own protocol, not CDP. So the only way to use a CDP endpoint today is the monkeypatch in `vitest.config.ts`. Vitest could support CDP endpoints with a first-class `connectOverCDP` option in the provider.
 
-`connectOverCDP` is a sound path for browser mode. Playwright drives Chromium over CDP in all three Moli setups: through a pipe for `launch`, from the Playwright server for `server`, and from the Vitest process for `cdp`. They all end in the same Playwright code, and the same tests pass in each.
+`connectOverCDP` works for browser mode. Playwright drives Chromium over CDP in all three Moli setups: through a pipe for `launch`, from the Playwright server for `server`, and from the Vitest process for `cdp`. They all end in the same Playwright code, and the same tests pass in each.
 
 The monkeypatch has problems that a provider option would fix:
 
-- It replaces `chromium.connect` for the whole process, so every project in the run uses CDP.
+- It replaces `chromium.connect` for the whole process, so every project that sets `connectOptions` uses CDP.
 - It drops `headers` and `slowMo`, which `connectOverCDP` accepts. Hosted CDP endpoints often need `headers` for auth.
 - It only works because the config and the provider load the same `playwright` module.
 
 Some limits come with any CDP connection, so a provider option would document them rather than fix them:
 
 - `launchOptions` do not apply, because the browser is already running.
-- It works with Chromium only.
+- `connectOverCDP` works with Chromium only.
 - `browser.close()` disconnects and leaves the browser running.
 
 Moli does not need `connectOverCDP`, because it also supports `--remote-debugging-pipe`, which is how Playwright launches Chromium. So `launchOptions.executablePath` plus the wrapper is the simplest setup for Moli. The option matters for browsers that only offer a CDP endpoint, such as Obscura or a remote `moli serve`.

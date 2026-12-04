@@ -1,4 +1,5 @@
-// Playwright server that launches Moli through the wrapper; Vitest connects with MODE=server.
+// Playwright server that launches Moli through the wrapper.
+// Vitest connects to it with MODE=server.
 import { chromium } from 'playwright'
 const server = await chromium.launchServer({
   executablePath: new URL('./moli-chromium.sh', import.meta.url).pathname,
