@@ -1,16 +1,16 @@
 # TanStack Oracles Demo
 
-A small TypeScript demo of `@tanstack/oracles` (`0.0.1`) running against a stateful class with a cache.
+A small TypeScript demo of [`@tanstack/oracles`](https://github.com/TanStack/oracles) (`0.0.1`) running against a stateful class with a cache.
 
 ## What `@tanstack/oracles` is
 
 The package provides three things:
 
-- A TypeScript test library built on Vitest and `fast-check`. Each `oracleProperty` pairs a `law` with generated and hand-built operation histories, a simple reference `model`, a `driver` that runs the real code, a `check` that compares them, and `calibrations` that inject known-bad outputs to confirm the check rejects them.
+- A TypeScript test library built on [Vitest](https://vitest.dev/) and [`fast-check`](https://fast-check.dev/). Each `oracleProperty` pairs a `law` with generated and hand-built operation histories, a simple reference `model`, a `driver` that runs the real code, a `check` that compares them, and `calibrations` that inject known-bad outputs to confirm the check rejects them.
 - A mutation-testing CLI called `oracle-gaps`. It mutates source files in memory, runs the owning Vitest oracle files against each mutant, and reports surviving mutants as gaps.
-- An agent skill (`SKILL.md`) that tells a coding agent how to write oracle tests, run `oracle-gaps`, and iterate until no gaps remain.
+- An agent skill ([`SKILL.md`](https://github.com/TanStack/oracles/blob/main/packages/oracles/skills/oracles-explore/SKILL.md)) that tells a coding agent how to write oracle tests, run `oracle-gaps`, and iterate until no gaps remain.
 
-The property-testing library runs on its own with plain Vitest, so `oracle-gaps` is an optional audit step on top rather than a requirement for running tests. However, `oracle-gaps` is coupled to `oracleProperty` in one direction, because it reads `owns`, verdict and law metadata, reproducible routes, and `work: { ratio }` bounds to enforce stricter rules (`crashed`, `random-only-kill`, `extra-work`) than a standalone mutation tester.
+The property-testing library runs on its own with plain Vitest, so `oracle-gaps` is an optional audit step on top rather than a requirement for running tests. However, `oracle-gaps` is coupled to `oracleProperty` in one direction, because it reads `owns`, verdict and law metadata, reproducible routes, and `work: { ratio }` bounds to enforce stricter rules (`crashed`, `random-only-kill`, `extra-work`) than a standalone mutation tester such as [Stryker](https://stryker-mutator.io/).
 
 ## Files
 
@@ -110,7 +110,7 @@ What those gap categories mean:
 
 ## How `oracle-gaps` mutates code in memory
 
-Running `oracle-gaps` against [`src/task-board.ts`](src/task-board.ts) tests 41 mutants in about 0.3 seconds without modifying any source file on disk. It avoids rewriting files or booting Vitest once per mutant by combining mutant switching with a Vite plugin.
+Running `oracle-gaps` against [`src/task-board.ts`](src/task-board.ts) tests 41 mutants in about 0.3 seconds without modifying any source file on disk. It avoids rewriting files or booting Vitest once per mutant by combining mutant switching with a [Vite](https://vite.dev/) plugin.
 
 ### 1. Mutant schemata
 
