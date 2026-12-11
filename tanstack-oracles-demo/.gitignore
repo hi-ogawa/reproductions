@@ -1,2 +1,4 @@
 node_modules
-gaps-report
+gaps-report/*
+!gaps-report/summary.md
+!gaps-report/results.json

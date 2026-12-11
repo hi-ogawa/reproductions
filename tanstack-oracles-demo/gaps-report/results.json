@@ -1,0 +1,1136 @@
+{
+ "run": {
+  "id": "4078c2c739f2",
+  "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed (none), pool threads"
+ },
+ "options": {
+  "pkg": "/Users/hogawa/code/personal/reproductions/tanstack-oracles",
+  "envPrefix": "ORACLE",
+  "daemon": false,
+  "ordinary": false,
+  "contexts": 10,
+  "sources": [
+   "src/task-board.ts"
+  ],
+  "out": "/Users/hogawa/code/personal/reproductions/tanstack-oracles/gaps-report",
+  "testTimeout": 65000,
+  "hangLimit": 60000,
+  "retiredFirstLimit": false,
+  "retiredMutantLimit": false,
+  "pool": "threads"
+ },
+ "provisional": false,
+ "baseline": [
+  {
+   "file": "src/task-board.oracle.test.ts",
+   "ordinary": false,
+   "replays": true,
+   "passed": 12,
+   "failed": 0,
+   "skipped": 0
+  }
+ ],
+ "excluded": [],
+ "nondeterministic": [],
+ "mutantSeconds": 0.374,
+ "evidence": {
+  "reused": 0,
+  "computed": 42,
+  "cut": 0,
+  "idle": 0,
+  "spin": 0,
+  "rerun": 0,
+  "unchanged": 2,
+  "budget": 0
+ },
+ "results": [
+  {
+   "id": "task-board.ts:M1",
+   "number": 1,
+   "source": "src/task-board.ts",
+   "line": 14,
+   "endLine": 14,
+   "position": 344,
+   "operator": "bool-flip",
+   "original": "true",
+   "replacement": "false",
+   "anchor": "private dirty = true",
+   "function": "<module>",
+   "key": "src/task-board.ts#<module>:bool-flip:private dirty = true",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "survived",
+   "seconds": 0.019263625000000048,
+   "changedTests": [],
+   "class": "not-observed",
+   "infectedBy": "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts > task-board-top-open > fixed seed 42: tie-break-at-cutoff"
+  },
+  {
+   "id": "task-board.ts:M2",
+   "number": 2,
+   "source": "src/task-board.ts",
+   "line": 18,
+   "endLine": 18,
+   "position": 439,
+   "operator": "delete-call",
+   "original": "this.tasks.set(id, { id, priority, completed: false })",
+   "replacement": ";",
+   "anchor": "this . tasks . set ( id , { id , priority , completed : false } )",
+   "function": "TaskBoard.add",
+   "key": "src/task-board.ts#TaskBoard.add:delete-call:this . tasks . set ( id , { id , priority , completed : false } )",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.008864500000000022
+  },
+  {
+   "id": "task-board.ts:M3",
+   "number": 3,
+   "source": "src/task-board.ts",
+   "line": 18,
+   "endLine": 18,
+   "position": 460,
+   "operator": "field-drop",
+   "original": "id",
+   "replacement": "",
+   "anchor": "this . tasks . set ( id , { id , priority , completed : false } )",
+   "function": "TaskBoard.add",
+   "key": "src/task-board.ts#TaskBoard.add:field-drop:this . tasks . set ( id , { id , priority , completed : false } )",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.004965125000000057
+  },
+  {
+   "id": "task-board.ts:M4",
+   "number": 4,
+   "source": "src/task-board.ts",
+   "line": 18,
+   "endLine": 18,
+   "position": 464,
+   "operator": "field-drop",
+   "original": "priority",
+   "replacement": "",
+   "anchor": "this . tasks . set ( id , { id , priority , completed : false } )",
+   "function": "TaskBoard.add",
+   "key": "src/task-board.ts#TaskBoard.add:field-drop:this . tasks . set ( id , { id , priority , completed : false } )~2",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.007377916000000028
+  },
+  {
+   "id": "task-board.ts:M5",
+   "number": 5,
+   "source": "src/task-board.ts",
+   "line": 18,
+   "endLine": 18,
+   "position": 474,
+   "operator": "field-drop",
+   "original": "completed: false",
+   "replacement": "",
+   "anchor": "this . tasks . set ( id , { id , priority , completed : false } )",
+   "function": "TaskBoard.add",
+   "key": "src/task-board.ts#TaskBoard.add:field-drop:this . tasks . set ( id , { id , priority , completed : false } )~3",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "survived",
+   "seconds": 0.026964459000000034,
+   "changedTests": [],
+   "class": "not-distinguished"
+  },
+  {
+   "id": "task-board.ts:M6",
+   "number": 6,
+   "source": "src/task-board.ts",
+   "line": 18,
+   "endLine": 18,
+   "position": 485,
+   "operator": "bool-flip",
+   "original": "false",
+   "replacement": "true",
+   "anchor": "this . tasks . set ( id , { id , priority , completed : false } )",
+   "function": "TaskBoard.add",
+   "key": "src/task-board.ts#TaskBoard.add:bool-flip:this . tasks . set ( id , { id , priority , completed : false } )",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.00816316699999993
+  },
+  {
+   "id": "task-board.ts:M7",
+   "number": 7,
+   "source": "src/task-board.ts",
+   "line": 19,
+   "endLine": 19,
+   "position": 511,
+   "operator": "bool-flip",
+   "original": "true",
+   "replacement": "false",
+   "anchor": "this . dirty = true",
+   "function": "TaskBoard.add",
+   "key": "src/task-board.ts#TaskBoard.add:bool-flip:this . dirty = true",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.0044468329999999695
+  },
+  {
+   "id": "task-board.ts:M8",
+   "number": 8,
+   "source": "src/task-board.ts",
+   "line": 23,
+   "endLine": 23,
+   "position": 569,
+   "operator": "value-undefined",
+   "original": "this.tasks.get(id)",
+   "replacement": "undefined",
+   "anchor": "const task = this . tasks . get ( id )",
+   "function": "TaskBoard.complete",
+   "key": "src/task-board.ts#TaskBoard.complete:value-undefined:const task = this . tasks . get ( id )",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: reopen-restores-task"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.0042612500000000185
+  },
+  {
+   "id": "task-board.ts:M9",
+   "number": 9,
+   "source": "src/task-board.ts",
+   "line": 24,
+   "endLine": 24,
+   "position": 596,
+   "operator": "if-true",
+   "original": "!task || task.completed",
+   "replacement": "true",
+   "anchor": "if ( ! task || task . completed ) return",
+   "function": "TaskBoard.complete",
+   "key": "src/task-board.ts#TaskBoard.complete:if-true:if ( ! task || task . completed ) return",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: reopen-restores-task"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.014129542000000016
+  },
+  {
+   "id": "task-board.ts:M10",
+   "number": 10,
+   "source": "src/task-board.ts",
+   "line": 24,
+   "endLine": 24,
+   "position": 596,
+   "operator": "if-false",
+   "original": "!task || task.completed",
+   "replacement": "false",
+   "anchor": "if ( ! task || task . completed ) return",
+   "function": "TaskBoard.complete",
+   "key": "src/task-board.ts#TaskBoard.complete:if-false:if ( ! task || task . completed ) return",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "crashed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff",
+    "task-board-top-open > fixed seed 42: generated",
+    "task-board-top-open > random seed: tie-break-at-cutoff",
+    "task-board-top-open > random seed: generated"
+   ],
+   "detail": "TypeError: Cannot set properties of undefined (setting 'completed')",
+   "seconds": 0.01619637499999999
+  },
+  {
+   "id": "task-board.ts:M11",
+   "number": 11,
+   "source": "src/task-board.ts",
+   "line": 24,
+   "endLine": 24,
+   "position": 602,
+   "operator": "binary-swap",
+   "original": "||",
+   "replacement": "&&",
+   "anchor": "if ( ! task || task . completed ) return",
+   "function": "TaskBoard.complete",
+   "key": "src/task-board.ts#TaskBoard.complete:binary-swap:if ( ! task || task . completed ) return",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "crashed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff",
+    "task-board-top-open > fixed seed 42: generated",
+    "task-board-top-open > random seed: tie-break-at-cutoff",
+    "task-board-top-open > random seed: generated"
+   ],
+   "detail": "TypeError: Cannot read properties of undefined (reading 'completed')",
+   "seconds": 0.009084834
+  },
+  {
+   "id": "task-board.ts:M12",
+   "number": 12,
+   "source": "src/task-board.ts",
+   "line": 24,
+   "endLine": 24,
+   "position": 596,
+   "operator": "drop-not",
+   "original": "!",
+   "replacement": "",
+   "anchor": "if ( ! task || task . completed ) return",
+   "function": "TaskBoard.complete",
+   "key": "src/task-board.ts#TaskBoard.complete:drop-not:if ( ! task || task . completed ) return",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: reopen-restores-task"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.0060342920000000504
+  },
+  {
+   "id": "task-board.ts:M13",
+   "number": 13,
+   "source": "src/task-board.ts",
+   "line": 25,
+   "endLine": 25,
+   "position": 649,
+   "operator": "bool-flip",
+   "original": "true",
+   "replacement": "false",
+   "anchor": "task . completed = true",
+   "function": "TaskBoard.complete",
+   "key": "src/task-board.ts#TaskBoard.complete:bool-flip:task . completed = true",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: reopen-restores-task"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.02261516599999993
+  },
+  {
+   "id": "task-board.ts:M14",
+   "number": 14,
+   "source": "src/task-board.ts",
+   "line": 26,
+   "endLine": 26,
+   "position": 671,
+   "operator": "bool-flip",
+   "original": "true",
+   "replacement": "false",
+   "anchor": "this . dirty = true",
+   "function": "TaskBoard.complete",
+   "key": "src/task-board.ts#TaskBoard.complete:bool-flip:this . dirty = true",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: generated"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.018602291000000038
+  },
+  {
+   "id": "task-board.ts:M15",
+   "number": 15,
+   "source": "src/task-board.ts",
+   "line": 30,
+   "endLine": 30,
+   "position": 727,
+   "operator": "value-undefined",
+   "original": "this.tasks.get(id)",
+   "replacement": "undefined",
+   "anchor": "const task = this . tasks . get ( id )",
+   "function": "TaskBoard.reopen",
+   "key": "src/task-board.ts#TaskBoard.reopen:value-undefined:const task = this . tasks . get ( id )",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: reopen-restores-task"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.005370333999999957
+  },
+  {
+   "id": "task-board.ts:M16",
+   "number": 16,
+   "source": "src/task-board.ts",
+   "line": 31,
+   "endLine": 31,
+   "position": 754,
+   "operator": "if-true",
+   "original": "!task || !task.completed",
+   "replacement": "true",
+   "anchor": "if ( ! task || ! task . completed ) return",
+   "function": "TaskBoard.reopen",
+   "key": "src/task-board.ts#TaskBoard.reopen:if-true:if ( ! task || ! task . completed ) return",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: reopen-restores-task"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.006123249999999985
+  },
+  {
+   "id": "task-board.ts:M17",
+   "number": 17,
+   "source": "src/task-board.ts",
+   "line": 31,
+   "endLine": 31,
+   "position": 754,
+   "operator": "if-false",
+   "original": "!task || !task.completed",
+   "replacement": "false",
+   "anchor": "if ( ! task || ! task . completed ) return",
+   "function": "TaskBoard.reopen",
+   "key": "src/task-board.ts#TaskBoard.reopen:if-false:if ( ! task || ! task . completed ) return",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "crashed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff",
+    "task-board-top-open > fixed seed 42: generated",
+    "task-board-top-open > random seed: tie-break-at-cutoff",
+    "task-board-top-open > random seed: generated"
+   ],
+   "detail": "TypeError: Cannot set properties of undefined (setting 'completed')",
+   "seconds": 0.03665437499999996
+  },
+  {
+   "id": "task-board.ts:M18",
+   "number": 18,
+   "source": "src/task-board.ts",
+   "line": 31,
+   "endLine": 31,
+   "position": 760,
+   "operator": "binary-swap",
+   "original": "||",
+   "replacement": "&&",
+   "anchor": "if ( ! task || ! task . completed ) return",
+   "function": "TaskBoard.reopen",
+   "key": "src/task-board.ts#TaskBoard.reopen:binary-swap:if ( ! task || ! task . completed ) return",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "crashed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff",
+    "task-board-top-open > fixed seed 42: generated",
+    "task-board-top-open > random seed: tie-break-at-cutoff",
+    "task-board-top-open > random seed: generated"
+   ],
+   "detail": "TypeError: Cannot read properties of undefined (reading 'completed')",
+   "seconds": 0.01751891599999999
+  },
+  {
+   "id": "task-board.ts:M19",
+   "number": 19,
+   "source": "src/task-board.ts",
+   "line": 31,
+   "endLine": 31,
+   "position": 754,
+   "operator": "drop-not",
+   "original": "!",
+   "replacement": "",
+   "anchor": "if ( ! task || ! task . completed ) return",
+   "function": "TaskBoard.reopen",
+   "key": "src/task-board.ts#TaskBoard.reopen:drop-not:if ( ! task || ! task . completed ) return",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: reopen-restores-task"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.0073224999999999905
+  },
+  {
+   "id": "task-board.ts:M20",
+   "number": 20,
+   "source": "src/task-board.ts",
+   "line": 31,
+   "endLine": 31,
+   "position": 763,
+   "operator": "drop-not",
+   "original": "!",
+   "replacement": "",
+   "anchor": "if ( ! task || ! task . completed ) return",
+   "function": "TaskBoard.reopen",
+   "key": "src/task-board.ts#TaskBoard.reopen:drop-not:if ( ! task || ! task . completed ) return~2",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: reopen-restores-task"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.007280499999999961
+  },
+  {
+   "id": "task-board.ts:M21",
+   "number": 21,
+   "source": "src/task-board.ts",
+   "line": 32,
+   "endLine": 32,
+   "position": 808,
+   "operator": "bool-flip",
+   "original": "false",
+   "replacement": "true",
+   "anchor": "task . completed = false",
+   "function": "TaskBoard.reopen",
+   "key": "src/task-board.ts#TaskBoard.reopen:bool-flip:task . completed = false",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: reopen-restores-task"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.013291916999999898
+  },
+  {
+   "id": "task-board.ts:M22",
+   "number": 22,
+   "source": "src/task-board.ts",
+   "line": 33,
+   "endLine": 33,
+   "position": 831,
+   "operator": "bool-flip",
+   "original": "true",
+   "replacement": "false",
+   "anchor": "this . dirty = true",
+   "function": "TaskBoard.reopen",
+   "key": "src/task-board.ts#TaskBoard.reopen:bool-flip:this . dirty = true",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: reopen-restores-task"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.004962625000000003
+  },
+  {
+   "id": "task-board.ts:M23",
+   "number": 23,
+   "source": "src/task-board.ts",
+   "line": 37,
+   "endLine": 37,
+   "position": 910,
+   "operator": "value-undefined",
+   "original": "this.tasks.get(id)",
+   "replacement": "undefined",
+   "anchor": "const task = this . tasks . get ( id )",
+   "function": "TaskBoard.setPriority",
+   "key": "src/task-board.ts#TaskBoard.setPriority:value-undefined:const task = this . tasks . get ( id )",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "survived",
+   "seconds": 0.009610915999999975,
+   "changedTests": [],
+   "class": "not-distinguished"
+  },
+  {
+   "id": "task-board.ts:M24",
+   "number": 24,
+   "source": "src/task-board.ts",
+   "line": 38,
+   "endLine": 38,
+   "position": 937,
+   "operator": "if-true",
+   "original": "!task || task.priority === priority",
+   "replacement": "true",
+   "anchor": "if ( ! task || task . priority === priority ) return",
+   "function": "TaskBoard.setPriority",
+   "key": "src/task-board.ts#TaskBoard.setPriority:if-true:if ( ! task || task . priority === priority ) return",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "survived",
+   "seconds": 0.00701991600000008,
+   "changedTests": [],
+   "class": "not-observed",
+   "infectedBy": "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts > task-board-top-open > fixed seed 42: tie-break-at-cutoff"
+  },
+  {
+   "id": "task-board.ts:M25",
+   "number": 25,
+   "source": "src/task-board.ts",
+   "line": 38,
+   "endLine": 38,
+   "position": 937,
+   "operator": "if-false",
+   "original": "!task || task.priority === priority",
+   "replacement": "false",
+   "anchor": "if ( ! task || task . priority === priority ) return",
+   "function": "TaskBoard.setPriority",
+   "key": "src/task-board.ts#TaskBoard.setPriority:if-false:if ( ! task || task . priority === priority ) return",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "crashed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff",
+    "task-board-top-open > fixed seed 42: generated",
+    "task-board-top-open > random seed: tie-break-at-cutoff",
+    "task-board-top-open > random seed: generated"
+   ],
+   "detail": "TypeError: Cannot set properties of undefined (setting 'priority')",
+   "seconds": 0.02534983299999999
+  },
+  {
+   "id": "task-board.ts:M26",
+   "number": 26,
+   "source": "src/task-board.ts",
+   "line": 38,
+   "endLine": 38,
+   "position": 943,
+   "operator": "binary-swap",
+   "original": "||",
+   "replacement": "&&",
+   "anchor": "if ( ! task || task . priority === priority ) return",
+   "function": "TaskBoard.setPriority",
+   "key": "src/task-board.ts#TaskBoard.setPriority:binary-swap:if ( ! task || task . priority === priority ) return",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "crashed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff",
+    "task-board-top-open > fixed seed 42: generated",
+    "task-board-top-open > random seed: tie-break-at-cutoff",
+    "task-board-top-open > random seed: generated"
+   ],
+   "detail": "TypeError: Cannot read properties of undefined (reading 'priority')",
+   "seconds": 0.017930667000000084
+  },
+  {
+   "id": "task-board.ts:M27",
+   "number": 27,
+   "source": "src/task-board.ts",
+   "line": 38,
+   "endLine": 38,
+   "position": 937,
+   "operator": "drop-not",
+   "original": "!",
+   "replacement": "",
+   "anchor": "if ( ! task || task . priority === priority ) return",
+   "function": "TaskBoard.setPriority",
+   "key": "src/task-board.ts#TaskBoard.setPriority:drop-not:if ( ! task || task . priority === priority ) return",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "crashed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff",
+    "task-board-top-open > fixed seed 42: generated",
+    "task-board-top-open > random seed: tie-break-at-cutoff",
+    "task-board-top-open > random seed: generated"
+   ],
+   "detail": "TypeError: Cannot read properties of undefined (reading 'priority')",
+   "seconds": 0.011001583000000096
+  },
+  {
+   "id": "task-board.ts:M28",
+   "number": 28,
+   "source": "src/task-board.ts",
+   "line": 38,
+   "endLine": 38,
+   "position": 960,
+   "operator": "binary-swap",
+   "original": "===",
+   "replacement": "!==",
+   "anchor": "if ( ! task || task . priority === priority ) return",
+   "function": "TaskBoard.setPriority",
+   "key": "src/task-board.ts#TaskBoard.setPriority:binary-swap:if ( ! task || task . priority === priority ) return~2",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "survived",
+   "seconds": 0.007673999999999979,
+   "changedTests": [],
+   "class": "not-observed",
+   "infectedBy": "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts > task-board-top-open > fixed seed 42: tie-break-at-cutoff"
+  },
+  {
+   "id": "task-board.ts:M29",
+   "number": 29,
+   "source": "src/task-board.ts",
+   "line": 40,
+   "endLine": 40,
+   "position": 1027,
+   "operator": "bool-flip",
+   "original": "true",
+   "replacement": "false",
+   "anchor": "this . dirty = true",
+   "function": "TaskBoard.setPriority",
+   "key": "src/task-board.ts#TaskBoard.setPriority:bool-flip:this . dirty = true",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "survived",
+   "seconds": 0.026722583999999983,
+   "changedTests": [],
+   "class": "not-observed",
+   "infectedBy": "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts > task-board-top-open > fixed seed 42: tie-break-at-cutoff"
+  },
+  {
+   "id": "task-board.ts:M30",
+   "number": 30,
+   "source": "src/task-board.ts",
+   "line": 44,
+   "endLine": 44,
+   "position": 1087,
+   "operator": "if-true",
+   "original": "this.dirty",
+   "replacement": "true",
+   "anchor": "if ( this . dirty ) { this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id ) this . dirty = false }",
+   "function": "TaskBoard.topOpen",
+   "key": "src/task-board.ts#TaskBoard.topOpen:if-true:if ( this . dirty ) { this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id ) this . dirty = false }",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "survived",
+   "seconds": 0.00853387500000008,
+   "changedTests": [],
+   "class": "extra-work",
+   "work": {
+    "test": "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts > task-board-top-open > fixed seed 42: tie-break-at-cutoff",
+    "before": 336,
+    "after": 345,
+    "ratio": "1.027",
+    "bound": "1.02"
+   }
+  },
+  {
+   "id": "task-board.ts:M31",
+   "number": 31,
+   "source": "src/task-board.ts",
+   "line": 44,
+   "endLine": 44,
+   "position": 1087,
+   "operator": "if-false",
+   "original": "this.dirty",
+   "replacement": "false",
+   "anchor": "if ( this . dirty ) { this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id ) this . dirty = false }",
+   "function": "TaskBoard.topOpen",
+   "key": "src/task-board.ts#TaskBoard.topOpen:if-false:if ( this . dirty ) { this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id ) this . dirty = false }",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.006408000000000015
+  },
+  {
+   "id": "task-board.ts:M32",
+   "number": 32,
+   "source": "src/task-board.ts",
+   "line": 45,
+   "endLine": 56,
+   "position": 1125,
+   "operator": "value-undefined",
+   "original": "[...this.tasks.values()]\n        .filter((t) => !t.completed)\n        .sort((a, b) =>\n          b.priority !== a.priority\n            ? b.priority - a.priority\n            : a.id < b.id\n              ? -1\n              : a.id > b.id\n                ? 1\n                : 0,\n        )\n        .map((t) => t.id)",
+   "replacement": "undefined",
+   "anchor": "this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id )",
+   "function": "TaskBoard.topOpen",
+   "key": "src/task-board.ts#TaskBoard.topOpen:value-undefined:this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id )",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "crashed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff",
+    "task-board-top-open > fixed seed 42: reopen-restores-task",
+    "task-board-top-open > fixed seed 42: generated",
+    "task-board-top-open > random seed: tie-break-at-cutoff",
+    "task-board-top-open > random seed: reopen-restores-task",
+    "task-board-top-open > random seed: generated"
+   ],
+   "detail": "TypeError: Cannot read properties of undefined (reading 'slice')",
+   "seconds": 0.00645637499999998
+  },
+  {
+   "id": "task-board.ts:M33",
+   "number": 33,
+   "source": "src/task-board.ts",
+   "line": 45,
+   "endLine": 45,
+   "position": 1129,
+   "operator": "value-undefined",
+   "original": "this.tasks.values()",
+   "replacement": "undefined",
+   "anchor": "this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id )",
+   "function": "TaskBoard.topOpen",
+   "key": "src/task-board.ts#TaskBoard.topOpen:value-undefined:this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id )~2",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "crashed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff",
+    "task-board-top-open > fixed seed 42: reopen-restores-task",
+    "task-board-top-open > fixed seed 42: generated",
+    "task-board-top-open > random seed: tie-break-at-cutoff",
+    "task-board-top-open > random seed: reopen-restores-task",
+    "task-board-top-open > random seed: generated"
+   ],
+   "detail": "TypeError: globalThis.__oracleGaps.v is not a function or its return value is not iterable",
+   "seconds": 0.017228624999999966
+  },
+  {
+   "id": "task-board.ts:M34",
+   "number": 34,
+   "source": "src/task-board.ts",
+   "line": 46,
+   "endLine": 46,
+   "position": 1173,
+   "operator": "drop-not",
+   "original": "!",
+   "replacement": "",
+   "anchor": "this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id )",
+   "function": "TaskBoard.topOpen",
+   "key": "src/task-board.ts#TaskBoard.topOpen:drop-not:this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id )",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.006838958000000048
+  },
+  {
+   "id": "task-board.ts:M35",
+   "number": 35,
+   "source": "src/task-board.ts",
+   "line": 48,
+   "endLine": 48,
+   "position": 1232,
+   "operator": "binary-swap",
+   "original": "!==",
+   "replacement": "===",
+   "anchor": "this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id )",
+   "function": "TaskBoard.topOpen",
+   "key": "src/task-board.ts#TaskBoard.topOpen:binary-swap:this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id )",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.005633167000000072
+  },
+  {
+   "id": "task-board.ts:M36",
+   "number": 36,
+   "source": "src/task-board.ts",
+   "line": 50,
+   "endLine": 50,
+   "position": 1304,
+   "operator": "binary-swap",
+   "original": "<",
+   "replacement": "<=",
+   "anchor": "this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id )",
+   "function": "TaskBoard.topOpen",
+   "key": "src/task-board.ts#TaskBoard.topOpen:binary-swap:this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id )~2",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "survived",
+   "seconds": 0,
+   "changedTests": [],
+   "class": "not-infected",
+   "operands": [
+    "` \"a\" ` and ` \"b\" `",
+    "` \"d\" ` and ` \"a\" `",
+    "` \"b\" ` and ` \"a\" `"
+   ]
+  },
+  {
+   "id": "task-board.ts:M37",
+   "number": 37,
+   "source": "src/task-board.ts",
+   "line": 52,
+   "endLine": 52,
+   "position": 1351,
+   "operator": "binary-swap",
+   "original": ">",
+   "replacement": ">=",
+   "anchor": "this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id )",
+   "function": "TaskBoard.topOpen",
+   "key": "src/task-board.ts#TaskBoard.topOpen:binary-swap:this . cachedOpen = [ ... this . tasks . values ( ) ] . filter ( ( t ) => ! t . completed ) . sort ( ( a , b ) => b . priority !== a . priority ? b . priority - a . priority : a . id < b . id ? - 1 : a . id > b . id ? 1 : 0 , ) . map ( ( t ) => t . id )~3",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "survived",
+   "seconds": 0,
+   "changedTests": [],
+   "class": "not-infected",
+   "operands": [
+    "` \"b\" ` and ` \"a\" `",
+    "` \"d\" ` and ` \"a\" `"
+   ]
+  },
+  {
+   "id": "task-board.ts:M38",
+   "number": 38,
+   "source": "src/task-board.ts",
+   "line": 57,
+   "endLine": 57,
+   "position": 1454,
+   "operator": "bool-flip",
+   "original": "false",
+   "replacement": "true",
+   "anchor": "this . dirty = false",
+   "function": "TaskBoard.topOpen",
+   "key": "src/task-board.ts#TaskBoard.topOpen:bool-flip:this . dirty = false",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "survived",
+   "seconds": 0.022722083999999997,
+   "changedTests": [],
+   "class": "extra-work",
+   "work": {
+    "test": "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts > task-board-top-open > fixed seed 42: tie-break-at-cutoff",
+    "before": 336,
+    "after": 345,
+    "ratio": "1.027",
+    "bound": "1.02"
+   }
+  },
+  {
+   "id": "task-board.ts:M39",
+   "number": 39,
+   "source": "src/task-board.ts",
+   "line": 59,
+   "endLine": 59,
+   "position": 1477,
+   "operator": "return-undefined",
+   "original": "this.cachedOpen.slice(0, Math.max(0, limit))",
+   "replacement": "undefined",
+   "anchor": "return this . cachedOpen . slice ( 0 , Math . max ( 0 , limit ) )",
+   "function": "TaskBoard.topOpen",
+   "key": "src/task-board.ts#TaskBoard.topOpen:return-undefined:return this . cachedOpen . slice ( 0 , Math . max ( 0 , limit ) )",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: reopen-restores-task"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.008678749999999923
+  },
+  {
+   "id": "task-board.ts:M40",
+   "number": 40,
+   "source": "src/task-board.ts",
+   "line": 59,
+   "endLine": 59,
+   "position": 1477,
+   "operator": "value-undefined",
+   "original": "this.cachedOpen.slice(0, Math.max(0, limit))",
+   "replacement": "undefined",
+   "anchor": "return this . cachedOpen . slice ( 0 , Math . max ( 0 , limit ) )",
+   "function": "TaskBoard.topOpen",
+   "key": "src/task-board.ts#TaskBoard.topOpen:value-undefined:return this . cachedOpen . slice ( 0 , Math . max ( 0 , limit ) )",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: reopen-restores-task"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.004212375000000066
+  },
+  {
+   "id": "task-board.ts:M41",
+   "number": 41,
+   "source": "src/task-board.ts",
+   "line": 59,
+   "endLine": 59,
+   "position": 1502,
+   "operator": "value-undefined",
+   "original": "Math.max(0, limit)",
+   "replacement": "undefined",
+   "anchor": "return this . cachedOpen . slice ( 0 , Math . max ( 0 , limit ) )",
+   "function": "TaskBoard.topOpen",
+   "key": "src/task-board.ts#TaskBoard.topOpen:value-undefined:return this . cachedOpen . slice ( 0 , Math . max ( 0 , limit ) )~2",
+   "oracleFiles": [
+    "/Users/hogawa/code/personal/reproductions/tanstack-oracles/src/task-board.oracle.test.ts"
+   ],
+   "ordinaryFiles": [],
+   "outcome": "killed",
+   "by": [
+    "task-board-top-open > fixed seed 42: tie-break-at-cutoff"
+   ],
+   "laws": [
+    "top-open-ordering"
+   ],
+   "randomAlso": false,
+   "seconds": 0.010444582999999966
+  }
+ ]
+}
