@@ -1,6 +1,6 @@
 # TanStack Oracles Demo
 
-A small TypeScript demo of [`@tanstack/oracles`](https://github.com/TanStack/oracles) (`0.0.1`) running against a stateful class with a cache.
+A small TypeScript demo of [`@tanstack/oracles`](https://github.com/TanStack/oracles) (`0.0.1`) running against a stateful class with a cache. See the [TanStack/oracles repository](https://github.com/TanStack/oracles) and the [announcement blog post](https://tanstack.com/blog/introducing-tanstack-oracles) for background.
 
 ## What `@tanstack/oracles` is
 
